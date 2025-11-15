@@ -100,9 +100,7 @@ public class ArbolB_Plus {
         }
     }
 
-    //======================================================
-    // ELIMINACIÓN SIMPLE (sin fusiones) y RECONSTRUCCIÓN DE CLAVES INTERNAS
-    //======================================================
+  
 
     //Eliminación pública
     public void eliminar(int llave) {
@@ -143,8 +141,7 @@ public class ArbolB_Plus {
     }
 
     //Reconstruye las claves internas a partir de las claves primeras de cada hijo
-    //Esto asegura que los separadores sigan representando correctamente los límites entre hijos,
-    //sin intentar redistribuir o fusionar nodos (que sería más complejo).
+
     private void reconstruirClavesInternas(NodoArbolB_Plus nodo) {
         if (nodo.esHoja()) {
             return;
@@ -156,8 +153,7 @@ public class ArbolB_Plus {
         }
 
         // Ahora reconstruir las claves de este nodo basadas en los hijos actuales.
-        // Las claves de un nodo interno se colocan normalmente como la primera clave
-        // del hijo i (para i >= 1). Aquí formamos la lista limpia.
+ 
         List<Integer> nuevasClaves = new ArrayList<>();
         for (int i = 1; i < nodo.getHijos().size(); i++) {
             NodoArbolB_Plus hijo = nodo.getHijos().get(i);
@@ -170,9 +166,7 @@ public class ArbolB_Plus {
         nodo.setClaves(nuevasClaves);
     }
 
-    //======================================================
-    // Recorrido por rango (muestra los valores desde una clave inicial)
-    //======================================================
+
 
     public void recorrer(int claveInicio, int n) {
         List<Integer> resultado = new ArrayList<>();
@@ -215,9 +209,7 @@ public class ArbolB_Plus {
         }
     }
 
-    //======================================================
-    // Impresiones
-    //======================================================
+    
 
     public void imprimirArbol() {
         imprimirNodo(raiz, "", true);
@@ -231,3 +223,4 @@ public class ArbolB_Plus {
         }
     }
 }
+
